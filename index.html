@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedHome Care | Dịch Vụ Bác Sĩ Khám Bệnh & Chăm Sóc Y Tế Tại Nhà 24/7</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Font Inter & Plus Jakarta Sans từ Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Tải Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Cấu hình Tailwind mở rộng màu sắc y tế -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        medical: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            500: '#14b8a6',
+                            600: '#0d9488', // Teal chính
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        },
+                        trust: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            600: '#0284c7', // Medical Blue
+                            700: '#0369a1',
+                            900: '#0c4a6e',
+                        },
+                        cta: {
+                            500: '#f97316', // Cam ấm tạo điểm nhấn hành động
+                            600: '#ea580c',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(13, 148, 136, 0.12)',
+                        'card': '0 4px 20px -2px rgba(15, 23, 42, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Tùy chỉnh thanh cuộn & hiệu ứng pulse cho nút gọi khẩn cấp */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        .emergency-pulse {
+            animation: pulse-ring 2s infinite;
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-medical-600 selection:text-white">
+
+    <!-- ==================== 1. HEADER & THANH ĐIỀU HƯỚNG (STICKY) ==================== -->
+    <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/80 transition-all duration-300">
+        <!-- Thanh thông báo nhỏ trên cùng -->
+        <div class="bg-trust-900 text-white text-xs py-1.5 px-4 hidden sm:block">
+            <div class="max-w-7xl mx-auto flex justify-between items-center">
+                <div class="flex items-center space-x-6">
+                    <!-- Nút Hotline Khẩn Cấp, Zalo & CTA -->
+                    <div class="hidden md:flex items-center space-x-2.5">
+                        <a href="https://zalo.me/0858366658" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-2 bg-trust-50 hover:bg-trust-100 text-trust-700 border border-trust-200 px-3.5 py-2.5 rounded-xl font-bold text-sm transition-all whitespace-nowrap">
+                            <span class="w-6 h-6 rounded-full bg-trust-600 text-white flex items-center justify-center text-[10px] font-extrabold">Z</span>
+                            <span>Zalo</span>
+                        </a>
+                        <a href="tel:0858366658" class="flex items-center space-x-2.5 bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 px-4 py-2 rounded-xl font-semibold text-sm transition-all whitespace-nowrap">
+                            <span class="w-2.5 h-2.5 rounded-full bg-red-600 emergency-pulse"></span>
+                            <div class="text-left leading-tight">
+                                <span class="block text-[10px] uppercase tracking-wider text-red-500 font-bold">Hotline / Cấp cứu 24/7</span>
+                                <span class="font-heading font-bold text-base">0858 366 658</span>
+                            </div>
+                        </a>
+                        <a href="#dat-lich" class="bg-medical-600 hover:bg-medical-700 text-white px-5 py-3 rounded-xl font-semibold text-sm shadow-sm hover:shadow transition-all whitespace-nowrap">
+                            Đặt lịch ngay
+                        </a>
+                    </div>
+                    <div>
+                        <span class="font-heading font-extrabold text-xl tracking-tight text-slate-900 block leading-none">
+                            MedHome<span class="text-medical-600">Care</span>
+                        </span>
+                        <span class="text-[11px] font-medium text-slate-500 tracking-wider uppercase">Bác sĩ gia đình 24/7</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden lg:flex items-center space-x-8 font-medium text-sm text-slate-600">
+                    <a href="#dich-vu" class="hover:text-medical-600 transition-colors py-2">Dịch vụ y tế</a>
+                    <a href="#quy-trinh" class="hover:text-medical-600 transition-colors py-2">Quy trình 4 bước</a>
+                    <a href="#bang-gia" class="hover:text-medical-600 transition-colors py-2">Bảng giá & Gói truyền</a>
+                    <a href="#dat-lich" class="hover:text-medical-600 transition-colors py-2">Đặt lịch khám</a>
+                </nav>
+
+                <!-- Nút Hotline Khẩn Cấp, Zalo & CTA -->
+                <div class="hidden md:flex items-center space-x-2.5">
+                    <a href="https://zalo.me/0858366658" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-2 bg-trust-50 hover:bg-trust-100 text-trust-700 border border-trust-200 px-3.5 py-2.5 rounded-xl font-bold text-sm transition-all">
+                        <span class="w-6 h-6 rounded-full bg-trust-600 text-white flex items-center justify-center text-[10px] font-extrabold">Z</span>
+                        <span>Zalo</span>
+                    </a>
+                    <a href="tel:0858366658" class="flex items-center space-x-2.5 bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 px-4 py-2 rounded-xl font-semibold text-sm transition-all">
+                        <span class="w-2.5 h-2.5 rounded-full bg-red-600 emergency-pulse"></span>
+                        <div class="text-left leading-tight">
+                            <span class="block text-[10px] uppercase tracking-wider text-red-500 font-bold">Hotline / Cấp cứu 24/7</span>
+                            <span class="font-heading font-bold text-base">0858 366 658</span>
+                        </div>
+                    </a>
+                    <a href="#dat-lich" class="bg-medical-600 hover:bg-medical-700 text-white px-5 py-3 rounded-xl font-semibold text-sm shadow-sm hover:shadow transition-all">
+                        Đặt lịch ngay
+                    </a>
+                </div>
+
+                <!-- Nút mở Menu Mobile -->
+                <div class="flex items-center space-x-2 lg:hidden">
+                    <a href="tel:0858366658" class="md:hidden bg-red-600 text-white px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-phone-volume"></i> 0858 366 658
+                    </a>
+                    <button id="mobile-menu-btn" type="button" aria-label="Mở menu" class="p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+            <a href="#dich-vu" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-medical-50 hover:text-medical-600">Dịch vụ y tế tại nhà</a>
+            <a href="#quy-trinh" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-medical-50 hover:text-medical-600">Quy trình 4 bước</a>
+            <a href="#bang-gia" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-medical-50 hover:text-medical-600">Bảng giá & Gói truyền</a>
+            <div class="pt-3 border-t border-slate-100 flex flex-col gap-2.5">
+                <a href="#dat-lich" class="mobile-link w-full text-center bg-medical-600 text-white py-3.5 rounded-xl font-semibold shadow-sm">
+                    <i class="fa-solid fa-calendar-check mr-2"></i>Đặt lịch khám tại nhà
+                </a>
+                <a href="https://zalo.me/0858366658" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-trust-600 text-white py-3 rounded-xl font-semibold shadow-sm">
+                    <i class="fa-solid fa-comments mr-2"></i>Chat Zalo tư vấn (0858 366 658)
+                </a>
+                <button onclick="openConsultModal()" class="w-full text-center bg-trust-50 text-trust-700 py-3 rounded-xl font-semibold">
+                    <i class="fa-solid fa-headset mr-2"></i>Yêu cầu nhân viên y tế gọi lại
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-medical-50/90 via-white to-slate-50 pt-10 pb-16 lg:pt-16 lg:pb-24">
+        <!-- Họa tiết nền nhẹ nhàng -->
+        <div class="absolute top-0 right-0 -translate-y-12 translate-x-1/4 w-96 h-96 bg-medical-200/30 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 translate-y-12 -translate-x-1/4 w-96 h-96 bg-trust-100/50 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Cột nội dung bên trái -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 bg-white border border-medical-200 px-4 py-1.5 rounded-full shadow-xs">
+                        <span class="flex h-2 w-2 rounded-full bg-emerald-500"></span>
+                        <span class="text-xs sm:text-sm font-semibold text-medical-800">Phục vụ tận nơi tại TP. Hồ Chí Minh • Bình Dương • Đồng Nai</span>
+                    </div>
+
+                    <h1 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-slate-900 leading-[1.18] tracking-tight">
+                        Khám Bệnh & Truyền Dịch Tại Nhà <br class="hidden sm:inline">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-medical-600 to-trust-600">Nhanh Chóng – Tận Tâm – Chuẩn Xác</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Không cần xếp hàng chờ đợi mệt mỏi hay lo ngại lây nhiễm chéo tại bệnh viện. Đội ngũ nhân viên y tế & điều dưỡng giàu kinh nghiệm của <strong>MedHome Care</strong> sẽ có mặt tận nhà tại <strong>Hồ Chí Minh, Bình Dương, Đồng Nai</strong> chỉ sau <strong>30 – 45 phút</strong>.
+                    </p>
+
+                    <!-- Các điểm nhấn lợi ích nhanh -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 max-w-2xl mx-auto lg:mx-0">
+                        <div class="flex items-center justify-center lg:justify-start space-x-2 text-sm font-medium text-slate-700 bg-white/80 px-3.5 py-2.5 rounded-xl border border-slate-200/70">
+                            <i class="fa-solid fa-circle-check text-emerald-500 text-base"></i>
+                            <span>Không chờ đợi xếp hàng</span>
+                        </div>
+                        <div class="flex items-center justify-center lg:justify-start space-x-2 text-sm font-medium text-slate-700 bg-white/80 px-3.5 py-2.5 rounded-xl border border-slate-200/70">
+                            <i class="fa-solid fa-shield-virus text-medical-600 text-base"></i>
+                            <span>An toàn, tránh lây chéo</span>
+                        </div>
+                        <div class="flex items-center justify-center lg:justify-start space-x-2 text-sm font-medium text-slate-700 bg-white/80 px-3.5 py-2.5 rounded-xl border border-slate-200/70">
+                            <i class="fa-solid fa-file-medical text-trust-600 text-base"></i>
+                            <span>Bệnh án & Phác đồ chuẩn</span>
+                        </div>
+                    </div>
+
+                    <!-- Nút hành động chính (CTA) -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-3">
+                        <a href="#dat-lich" class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-4 rounded-2xl bg-cta-500 hover:bg-cta-600 text-white font-bold text-base shadow-lg shadow-orange-500/25 hover:-translate-y-0.5 transition-all">
+                            <i class="fa-solid fa-calendar-plus mr-2.5 text-lg"></i>
+                            Đặt lịch khám ngay
+                        </a>
+                        <a href="https://zalo.me/0858366658" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-4 rounded-2xl bg-trust-600 hover:bg-trust-700 text-white font-bold text-base shadow-md transition-all">
+                            <i class="fa-solid fa-comments mr-2 text-lg"></i>
+                            Zalo 0858 366 658
+                        </a>
+                        <button onclick="openConsultModal()" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-4 rounded-2xl bg-white hover:bg-medical-50 text-medical-700 border-2 border-medical-600 font-bold text-base transition-all">
+                            <i class="fa-solid fa-headset mr-2 text-lg"></i>
+                            Tư vấn miễn phí
+                        </button>
+                    </div>
+
+                    <!-- Chỉ số niềm tin -->
+                    <div class="pt-6 border-t border-slate-200/80 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900">15.000+</p>
+                            <p class="text-xs sm:text-sm text-slate-500">Ca chăm sóc tại nhà</p>
+                        </div>
+                        <div>
+                            <p class="font-heading font-extrabold text-2xl sm:text-3xl text-medical-600">3 Tỉnh/TP</p>
+                            <p class="text-xs sm:text-sm text-slate-500">HCM • Bình Dương • Đồng Nai</p>
+                        </div>
+                        <div>
+                            <p class="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900">99.2%</p>
+                            <p class="text-xs sm:text-sm text-slate-500">Khách hàng hài lòng</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột hình ảnh & Thẻ nổi bên phải -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative rounded-3xl overflow-hidden shadow-soft border-4 border-white bg-medical-100 aspect-[4/4.3]">
+                        <!-- Ảnh minh họa bác sĩ chăm sóc bệnh nhân tận tâm -->
+                        <img 
+                            src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80" 
+                            onerror="this.onerror=null;this.src='https://placehold.co/800x860/0d9488/ffffff?text=Bac+Si+Kham+Benh+Tai+Nha';"
+                            alt="Bác sĩ MedHome Care thăm khám tận tâm tại nhà cho bệnh nhân" 
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/50 via-transparent to-transparent"></div>
+                        
+                        <!-- Thẻ thông tin nổi góc dưới -->
+                        <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-slate-100 flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-kit-medical text-xl"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-slate-900 text-sm">Trang thiết bị lưu động chuẩn Y khoa</p>
+                                    <p class="text-xs text-slate-500">Siêu âm, Điện tim ECG, Máy đo SpO2, Xét nghiệm nhanh</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Huy hiệu nổi góc trên trái -->
+            <!-- ==================== 6. DANH SÁCH DỊCH VỤ Y TẾ TẠI NHÀ ==================== -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Dịch vụ 1: NỔI BẬT GÓI TRUYỀN DỊCH & TRUYỀN TRẮNG -->
+                <div class="group bg-gradient-to-br from-trust-50/80 via-white to-medical-50/70 rounded-3xl p-7 border-2 border-trust-500 shadow-soft relative flex flex-col justify-between">
+                    <span class="absolute -top-3 right-5 bg-gradient-to-r from-cta-500 to-orange-600 text-white text-[11px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-full shadow-md">
+                        🔥 Dịch vụ nổi bật
+                    </span>
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-trust-600 text-white flex items-center justify-center text-2xl shadow-sm mb-6">
+                            <i class="fa-solid fa-syringe"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-slate-900 mb-3">
+                            Truyền Dịch, Truyền Trắng & Các Gói Truyền Tại Nhà
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                            Đa dạng gói truyền hồi phục sức khỏe, truyền trắng – vitamin làm đẹp và truyền theo chỉ định y khoa. Đảm bảo vô khuẩn tuyệt đối, theo dõi sát sao suốt quá trình.
+                        </p>
+                        <ul class="space-y-1.5 text-xs text-slate-700 font-medium mb-5">
+                            <li><i class="fa-solid fa-check text-trust-600 mr-1.5"></i>Truyền bù nước, điện giải, hạ sốt, giải cảm, giải rượu</li>
+                            <li><i class="fa-solid fa-check text-trust-600 mr-1.5"></i>Truyền trắng, bổ sung vitamin làm đẹp, dưỡng sáng da</li>
+                            <li><i class="fa-solid fa-check text-trust-600 mr-1.5"></i>Truyền đạm, kháng sinh & tiêm thuốc, thay băng, cắt chỉ</li>
+                        </ul>
+                    </div>
+                    <div class="pt-4 border-t border-trust-200/70 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-500">Từ <strong class="text-trust-700 text-sm">250.000đ</strong></span>
+                        <button onclick="selectServiceAndScroll('Truyền dịch hồi phục sức khỏe tại nhà')" class="text-sm font-bold text-trust-700 hover:text-trust-900 inline-flex items-center">
+                            Đặt dịch vụ <i class="fa-solid fa-arrow-right ml-1.5 text-xs group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dịch vụ 2: Điều dưỡng tại nhà -->
+                <div class="group bg-slate-50 hover:bg-white rounded-3xl p-7 border border-slate-200/80 hover:border-medical-500/40 shadow-card hover:shadow-soft transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-medical-100 text-medical-700 group-hover:bg-medical-600 group-hover:text-white flex items-center justify-center text-2xl transition-colors mb-6">
+                            <i class="fa-solid fa-notes-medical"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-slate-900 mb-3 group-hover:text-medical-700 transition-colors">
+                            Tiêm Thuốc, Thay Băng & Cắt Chỉ Vô Khuẩn
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            Thực hiện theo y lệnh bác sĩ bởi điều dưỡng viên giàu kinh nghiệm. Đảm bảo quy trình vô khuẩn tuyệt đối, chăm sóc vết mổ và vết thương an toàn tại nhà.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200/70 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-500">Từ <strong class="text-slate-900 text-sm">250.000đ</strong></span>
+                        <button onclick="selectServiceAndScroll('Tiêm thuốc, thay băng, cắt chỉ & Chăm sóc điều dưỡng')" class="text-sm font-bold text-medical-600 hover:text-medical-800 inline-flex items-center">
+                            Đặt dịch vụ <i class="fa-solid fa-arrow-right ml-1.5 text-xs group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dịch vụ 2 -->
+                <div class="group bg-slate-50 hover:bg-white rounded-3xl p-7 border border-slate-200/80 hover:border-medical-500/40 shadow-card hover:shadow-soft transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-trust-100 text-trust-700 group-hover:bg-trust-600 group-hover:text-white flex items-center justify-center text-2xl transition-colors mb-6">
+                            <i class="fa-solid fa-syringe"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-slate-900 mb-3 group-hover:text-trust-700 transition-colors">
+                            Truyền Dịch, Tiêm Thuốc & Thay Băng, Cắt Chỉ
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            Thực hiện theo y lệnh bác sĩ bởi điều dưỡng viên giàu kinh nghiệm. Đảm bảo quy trình vô khuẩn tuyệt đối, theo dõi sát phản ứng suốt quá trình truyền dịch.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200/70 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-500">Từ <strong class="text-slate-900 text-sm">250.000đ</strong></span>
+                        <button onclick="selectServiceAndScroll('Truyền dịch, tiêm thuốc & Thay băng, cắt chỉ')" class="text-sm font-bold text-trust-600 hover:text-trust-800 inline-flex items-center">
+                            Đặt dịch vụ <i class="fa-solid fa-arrow-right ml-1.5 text-xs group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dịch vụ 3 -->
+                <div class="group bg-slate-50 hover:bg-white rounded-3xl p-7 border border-slate-200/80 hover:border-medical-500/40 shadow-card hover:shadow-soft transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 group-hover:bg-emerald-600 group-hover:text-white flex items-center justify-center text-2xl transition-colors mb-6">
+                            <i class="fa-solid fa-vial-virus"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-slate-900 mb-3 group-hover:text-emerald-700 transition-colors">
+                            Xét Nghiệm Máu, Nước Tiểu & Lấy Mẫu Tại Nhà
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            Lấy mẫu xét nghiệm sinh hóa, huyết học, tầm soát ung thư, đường huyết, mỡ máu tận giường. Trả kết quả online sau 2-4 giờ và bác sĩ gọi điện giải thích chi tiết.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200/70 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-500">Từ <strong class="text-slate-900 text-sm">180.000đ</strong></span>
+                        <button onclick="selectServiceAndScroll('Xét nghiệm máu, nước tiểu & Lấy mẫu tại nhà')" class="text-sm font-bold text-emerald-600 hover:text-emerald-800 inline-flex items-center">
+                            Đặt dịch vụ <i class="fa-solid fa-arrow-right ml-1.5 text-xs group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dịch vụ 4 -->
+                <div class="group bg-slate-50 hover:bg-white rounded-3xl p-7 border border-slate-200/80 hover:border-medical-500/40 shadow-card hover:shadow-soft transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 group-hover:bg-amber-600 group-hover:text-white flex items-center justify-center text-2xl transition-colors mb-6">
+                            <i class="fa-solid fa-hand-holding-heart"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-slate-900 mb-3 group-hover:text-amber-700 transition-colors">
+                            Chăm Sóc Bệnh Nhân Sau Phẫu Thuật & Người Cao Tuổi
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            Chăm sóc vết mổ, đặt ống thông tiểu/sonde dạ dày, chống loét tì đè, tập vật lý trị liệu phục hồi chức năng và theo dõi bệnh mạn tính cho người lớn tuổi.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200/70 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-500">Từ <strong class="text-slate-900 text-sm">400.000đ</strong></span>
+                        <button onclick="selectServiceAndScroll('Chăm sóc sau phẫu thuật & Người cao tuổi')" class="text-sm font-bold text-amber-600 hover:text-amber-800 inline-flex items-center">
+                            Đặt dịch vụ <i class="fa-solid fa-arrow-right ml-1.5 text-xs group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dịch vụ 5 -->
+                <div class="group bg-slate-50 hover:bg-white rounded-3xl p-7 border border-slate-200/80 hover:border-medical-500/40 shadow-card hover:shadow-soft transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-sky-100 text-sky-700 group-hover:bg-sky-600 group-hover:text-white flex items-center justify-center text-2xl transition-colors mb-6">
+                            <i class="fa-solid fa-user-doctor"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-slate-900 mb-3 group-hover:text-sky-700 transition-colors">
+                            Bác Sĩ Khám Tại Nhà
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            Bác sĩ đến tận nơi thăm khám tổng quát, chẩn đoán, kê đơn và tư vấn điều trị tại nhà cho cả người lớn và trẻ em. Tận tâm, chu đáo, giúp tiết kiệm thời gian và tránh lây nhiễm chéo.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200/70 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-500">Từ <strong class="text-slate-900 text-sm">500.000đ</strong></span>
+                        <button onclick="selectServiceAndScroll('Bác sĩ khám tại nhà')" class="text-sm font-bold text-sky-600 hover:text-sky-800 inline-flex items-center">
+                            Đặt dịch vụ <i class="fa-solid fa-arrow-right ml-1.5 text-xs group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dịch vụ 6 -->
+                <div class="group bg-slate-50 hover:bg-white rounded-3xl p-7 border border-slate-200/80 hover:border-medical-500/40 shadow-card hover:shadow-soft transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-700 group-hover:bg-indigo-600 group-hover:text-white flex items-center justify-center text-2xl transition-colors mb-6">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-xl text-slate-900 mb-3 group-hover:text-indigo-700 transition-colors">
+                            Đo Điện Tâm Đồ (ECG) & Siêu Âm Tại Nhà
+                        </h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            Hệ thống máy siêu âm Doppler màu cầm tay thế hệ mới và máy đo điện tim 12 cần giúp tầm soát nhanh bệnh lý tim mạch, ổ bụng, tuyến giáp ngay tại nhà.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-200/70 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-slate-500">Từ <strong class="text-slate-900 text-sm">350.000đ</strong></span>
+                        <button onclick="selectServiceAndScroll('Đo điện tâm đồ (ECG) & Siêu âm tại nhà')" class="text-sm font-bold text-indigo-600 hover:text-indigo-800 inline-flex items-center">
+                            Đặt dịch vụ <i class="fa-solid fa-arrow-right ml-1.5 text-xs group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. QUY TRÌNH 4 BƯỚC ĐƠN GIẢN ==================== -->
+    <section id="quy-trinh" class="py-16 lg:py-24 bg-gradient-to-br from-trust-900 via-medical-900 to-slate-900 text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-medical-200 font-bold text-sm uppercase tracking-wider">Nhanh gọn & Minh bạch</span>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl mt-2 mb-4">
+                    Quy Trình 4 Bước Bác Sĩ Đến Tận Nhà
+                </h2>
+                <p class="text-slate-300 text-base sm:text-lg">
+                    Tối giản mọi thủ tục hành chính phức tạp để bệnh nhân được tiếp cận y tế trong thời gian ngắn nhất.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+                <!-- Đường nối ngang trên Desktop -->
+                <div class="hidden lg:block absolute top-12 left-[12%] right-[12%] h-0.5 bg-gradient-to-r from-medical-500/40 via-medical-200/60 to-medical-500/40"></div>
+
+                <!-- Bước 1 -->
+                <div class="relative bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-7 text-center hover:bg-white/15 transition-all">
+                    <div class="w-16 h-16 rounded-2xl bg-medical-500 text-white font-heading font-extrabold text-2xl flex items-center justify-center mx-auto mb-6 shadow-lg relative z-10">
+                        01
+                    </div>
+                    <h3 class="font-heading font-bold text-xl mb-3">Đặt Lịch Trực Tuyến / Zalo</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Đăng ký thông tin qua Form trên website, nhắn Zalo hoặc gọi trực tiếp Hotline <strong>0858 366 658</strong> hoạt động 24/7.
+                    </p>
+                </div>
+
+                <!-- Bước 2 -->
+                <div class="relative bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-7 text-center hover:bg-white/15 transition-all">
+                    <div class="w-16 h-16 rounded-2xl bg-trust-600 text-white font-heading font-extrabold text-2xl flex items-center justify-center mx-auto mb-6 shadow-lg relative z-10">
+                        02
+                    </div>
+                    <h3 class="font-heading font-bold text-xl mb-3">Tư Vấn Y Tế Sơ Bộ</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Nhân viên y tế / điều dưỡng gọi điện sau 3 phút để khai thác triệu chứng, tư vấn gói truyền/khám phù hợp và báo giá rõ ràng.
+                    </p>
+                </div>
+
+                <!-- Bước 3 -->
+                <div class="relative bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-7 text-center hover:bg-white/15 transition-all">
+                    <div class="w-16 h-16 rounded-2xl bg-cta-500 text-white font-heading font-extrabold text-2xl flex items-center justify-center mx-auto mb-6 shadow-lg relative z-10">
+                        03
+                    </div>
+                    <h3 class="font-heading font-bold text-xl mb-3">Thăm Khám Tận Nhà</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Nhân viên y tế có mặt đúng hẹn, tiến hành khám lâm sàng, truyền dịch, siêu âm/xét nghiệm và hướng dẫn dùng thuốc chuẩn xác.
+                    </p>
+                </div>
+
+                <!-- Bước 4 -->
+                <div class="relative bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-7 text-center hover:bg-white/15 transition-all">
+                    <div class="w-16 h-16 rounded-2xl bg-emerald-500 text-white font-heading font-extrabold text-2xl flex items-center justify-center mx-auto mb-6 shadow-lg relative z-10">
+                        04
+                    </div>
+                    <h3 class="font-heading font-bold text-xl mb-3">Theo Dõi Sau Khám</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Hỗ trợ theo dõi tiến triển sức khỏe và giải đáp mọi thắc mắc hoàn toàn miễn phí qua Zalo / Hotline <strong>0858 366 658</strong>.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. BẢNG GIÁ & CÁC GÓI DỊCH VỤ ==================== -->
+    <section id="bang-gia" class="py-16 lg:py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-medical-600 font-bold text-sm uppercase tracking-wider">Chi phí minh bạch</span>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2 mb-4">
+                    Bảng Giá & Các Gói Truyền Tại Nhà
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Báo giá rõ ràng trước khi thực hiện. Phục vụ tận nơi tại <strong>TP. Hồ Chí Minh, Bình Dương, Đồng Nai</strong>.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+                    <div class="flex flex-col gap-2.5">
+                        <a href="tel:0858366658" class="w-full py-3 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm text-center transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-phone-volume"></i>
+                            <span>Gọi ngay 0858 366 658</span>
+                        </a>
+                        <a href="https://zalo.me/0858366658" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-2xl bg-[#0068FF] hover:bg-[#0055d4] text-white font-bold text-sm text-center transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-comments"></i>
+                            <span>Xác nhận nhanh qua Zalo 0858 366 658</span>
+                        </a>
+                        <button onclick="closeSuccessModal()" class="w-full py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-all">
+                            Hoàn tất & Đóng thông báo
+                        </button>
+                    </div>
+
+                        <!-- Khối làm nổi bật Các Gói Truyền -->
+                        <div class="bg-trust-50 border border-trust-200 rounded-2xl p-4 mb-5 space-y-3">
+                            <p class="text-xs font-extrabold text-trust-900 uppercase tracking-wider flex items-center gap-1.5">
+                                <i class="fa-solid fa-sparkles text-cta-500"></i> Các gói truyền tại nhà nổi bật
+                            </p>
+                            
+                            <div class="bg-white rounded-xl p-3 border border-trust-100 flex items-center justify-between gap-2">
+                                <div>
+                                    <p class="text-xs font-bold text-slate-900">Truyền dịch hồi phục sức khỏe</p>
+                                    <p class="text-[11px] text-slate-500">Bù nước, điện giải, vitamin, hạ sốt, giải cảm, giải rượu</p>
+                                </div>
+                                <button onclick="selectServiceAndScroll('Truyền dịch hồi phục sức khỏe tại nhà')" class="shrink-0 text-[11px] font-bold bg-trust-600 hover:bg-trust-700 text-white px-2.5 py-1.5 rounded-lg transition-colors">
+                                    Đặt dịch vụ
+                                </button>
+                            </div>
+
+                            <div class="bg-white rounded-xl p-3 border border-trust-100 flex items-center justify-between gap-2">
+                                <div>
+                                    <p class="text-xs font-bold text-slate-900">Truyền trắng / Truyền vitamin làm đẹp</p>
+                                    <p class="text-[11px] text-slate-500">Dưỡng sáng da, bổ sung vi chất, chống oxy hóa</p>
+                                </div>
+                                <button onclick="selectServiceAndScroll('Truyền trắng / Truyền vitamin làm đẹp tại nhà')" class="shrink-0 text-[11px] font-bold bg-cta-500 hover:bg-cta-600 text-white px-2.5 py-1.5 rounded-lg transition-colors">
+                                    Đặt dịch vụ
+                                </button>
+                            </div>
+
+                            <div class="bg-white rounded-xl p-3 border border-trust-100 flex items-center justify-between gap-2">
+                                <div>
+                                    <p class="text-xs font-bold text-slate-900">Các gói truyền theo chỉ định y khoa</p>
+                                    <p class="text-[11px] text-slate-500">Kháng sinh, dinh dưỡng, tăng đề kháng theo đơn bác sĩ</p>
+                                </div>
+                                <button onclick="selectServiceAndScroll('Truyền theo chỉ định y khoa (kháng sinh, dinh dưỡng, tăng đề kháng)')" class="shrink-0 text-[11px] font-bold bg-medical-600 hover:bg-medical-700 text-white px-2.5 py-1.5 rounded-lg transition-colors">
+                                    Đặt dịch vụ
+                                </button>
+                            </div>
+                        </div>
+
+                        <ul class="space-y-2.5 text-sm text-slate-600 mb-7">
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-emerald-500 mt-1 mr-2.5"></i>
+                                <span>Tiêm thuốc, thay băng, cắt chỉ & chăm sóc vết thương vô khuẩn</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-emerald-500 mt-1 mr-2.5"></i>
+                                <span>Đo sinh hiệu (Mạch, Nhiệt độ, Huyết áp, SpO2) & theo dõi sát</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-emerald-500 mt-1 mr-2.5"></i>
+                                <span>Chăm sóc bệnh nhân tại nhà & bao gồm vật tư cơ bản</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="selectServiceAndScroll('Truyền dịch hồi phục sức khỏe tại nhà')" class="w-full py-4 px-6 rounded-2xl bg-cta-500 hover:bg-cta-600 text-white font-bold text-sm shadow-lg shadow-orange-500/25 transition-all">
+                        Đặt gói Điều dưỡng & Truyền dịch
+                    </button>
+                </div>
+
+                <!-- Gói 2: Khám Bác sĩ Cơ bản -->
+                <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-card flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3.5 py-1 rounded-full text-xs font-bold bg-medical-50 text-medical-700">Khám tổng quát</span>
+                            <i class="fa-solid fa-stethoscope text-2xl text-medical-600"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-2xl text-slate-900 mb-2">Gói Khám Tiêu Chuẩn</h3>
+                        <p class="text-sm text-slate-500 mb-6">Thăm khám lâm sàng toàn diện cho người lớn & trẻ em tại nhà.</p>
+                        
+                        <div class="mb-6 pb-6 border-b border-slate-100">
+                            <span class="font-heading font-extrabold text-3xl sm:text-4xl text-medical-600">500.000đ</span>
+                            <span class="text-slate-500 text-sm"> / lượt khám</span>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-slate-700 mb-8">
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-circle-check text-medical-600 mt-1 mr-3"></i>
+                                <span>Nhân viên y tế chuyên môn trực tiếp thăm khám tại nhà</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-circle-check text-medical-600 mt-1 mr-3"></i>
+                                <span>Kiểm tra toàn diện Tim – Phổi – Tiêu hóa – Tai Mũi Họng</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-circle-check text-medical-600 mt-1 mr-3"></i>
+                                <span>Test nhanh đường huyết mao mạch & đo SpO2 miễn phí</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-circle-check text-medical-600 mt-1 mr-3"></i>
+                                <span>Hướng dẫn dùng thuốc & Tư vấn chế độ dinh dưỡng</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-circle-check text-medical-600 mt-1 mr-3"></i>
+                                <span>Theo dõi, tư vấn qua Zalo/Điện thoại trong 7 ngày</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="selectServiceAndScroll('Khám nội tổng quát & Cấp cứu ban đầu')" class="w-full py-3.5 px-6 rounded-2xl bg-medical-600 hover:bg-medical-700 text-white font-bold text-sm transition-all">
+                        Đặt lịch gói Tiêu chuẩn
+                    </button>
+                </div>
+
+                <!-- Gói 3: Gói Khám Chuyên Sâu Toàn Diện -->
+                <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-card flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700">Tầm soát chuyên sâu</span>
+                            <i class="fa-solid fa-laptop-medical text-2xl text-amber-600"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-2xl text-slate-900 mb-2">Gói Khám & Tầm Soát Chuyên Sâu</h3>
+                        <p class="text-sm text-slate-500 mb-6">Dành cho người cao tuổi, bệnh nền hoặc kiểm tra sức khỏe tổng quát.</p>
+                        
+                        <div class="mb-6 pb-6 border-b border-slate-100">
+                            <span class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900">1.350.000đ</span>
+                            <span class="text-slate-500 text-sm"> / trọn gói</span>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-slate-600 mb-8">
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-emerald-500 mt-1 mr-3"></i>
+                                <span>Bao gồm toàn bộ quyền lợi <strong>Gói Khám Tiêu Chuẩn</strong></span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-emerald-500 mt-1 mr-3"></i>
+                                <span><strong>Đo Điện tâm đồ (ECG)</strong> 12 cần tầm soát bệnh tim mạch</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-emerald-500 mt-1 mr-3"></i>
+                                <span><strong>Siêu âm ổ bụng tổng quát</strong> tại giường</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-emerald-500 mt-1 mr-3"></i>
+                                <span>Gói <strong>12 chỉ số xét nghiệm máu & nước tiểu</strong> cơ bản</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa-solid fa-check text-emerald-500 mt-1 mr-3"></i>
+                                <span>Lập hồ sơ quản lý sức khỏe định kỳ cho gia đình</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="selectServiceAndScroll('Đo điện tâm đồ (ECG) & Siêu âm tại nhà')" class="w-full py-3.5 px-6 rounded-2xl border-2 border-slate-800 text-slate-800 hover:bg-slate-800 hover:text-white font-bold text-sm transition-all">
+                        Chọn gói Chuyên sâu
+                    </button>
+                </div>
+
+            </div>
+
+            <p class="text-center text-xs text-slate-500 mt-8">
+                * Lưu ý: Phục vụ tận nơi tại <strong>TP. Hồ Chí Minh, Bình Dương, Đồng Nai</strong>. Mức giá niêm yết áp dụng từ 06:00 – 21:00. Phụ thu ngoài giờ đêm (21:00 – 06:00) hoặc khu vực xa sẽ được thông báo minh bạch trước khi xác nhận lịch.
+            </p>
+        </div>
+    </section>
+
+    <!-- ==================== 6. FORM ĐẶT LỊCH KHÁM TRỰC TUYẾN TƯƠNG TÁC ==================== -->
+    <section id="dat-lich" class="py-16 lg:py-24 bg-gradient-to-b from-medical-50/70 to-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-soft border border-slate-200/80 overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    
+                    <!-- Cột thông tin hỗ trợ bên trái -->
+                    <div class="lg:col-span-5 bg-gradient-to-br from-medical-700 via-medical-800 to-trust-900 text-white p-8 sm:p-10 lg:p-12 flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-3.5 py-1 rounded-full bg-white/15 text-white text-xs font-bold uppercase tracking-wider mb-4">
+                                Đặt lịch nhanh trong 30 giây
+                            </span>
+                            <h2 class="font-heading font-extrabold text-2xl sm:text-3xl leading-snug mb-4 text-white">
+                                Đăng Ký Bác Sĩ Khám Bệnh Tại Nhà
+                            </h2>
+                            <p class="text-slate-200 text-sm leading-relaxed mb-8">
+                                Điền thông tin bên cạnh, điều phối viên y khoa của <strong class="text-white">MedHome Care</strong> sẽ liên hệ xác nhận và hỗ trợ tận nhà tại <strong class="text-white">TP. Hồ Chí Minh, Bình Dương, Đồng Nai</strong> ngay lập tức.
+                            </p>
+
+                            <!-- Cam kết dịch vụ -->
+                            <div class="space-y-4">
+                                <div class="flex items-start space-x-3.5">
+                                    <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-bolt text-amber-300"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm text-white">Phản hồi siêu tốc trong 3 phút</h4>
+                                        <p class="text-xs text-slate-200">Ưu tiên điều phối bác sĩ gần khu vực của bạn nhất.</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start space-x-3.5">
+                                    <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-user-shield text-emerald-300"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm text-white">Bảo mật thông tin y tế tuyệt đối</h4>
+                                        <p class="text-xs text-slate-200">Tuân thủ nghiêm ngặt quy định bảo mật hồ sơ bệnh án.</p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start space-x-3.5">
+                                    <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-hand-holding-dollar text-sky-300"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm text-white">Thanh toán linh hoạt sau khi khám</h4>
+                                        <p class="text-xs text-slate-200">Hỗ trợ tiền mặt, chuyển khoản ngân hàng hoặc quét mã VietQR.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Box Hotline Khẩn Cấp & Zalo -->
+                        <div class="mt-10 pt-6 border-t border-white/20 space-y-4">
+                            <p class="text-xs text-slate-200 uppercase font-semibold tracking-wider">Cần hỗ trợ nhanh hoặc tư vấn gói truyền?</p>
+                            <a href="tel:0858366658" class="inline-flex items-center space-x-3 text-[22px] sm:text-2xl font-heading font-bold text-white hover:text-amber-300 transition-colors whitespace-nowrap">
+                                <i class="fa-solid fa-phone-volume text-red-400 shrink-0"></i>
+                                <span>0858 366 658</span>
+                            </a>
+                            <div>
+                                <a href="https://zalo.me/0858366658" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 bg-[#0068FF] hover:bg-[#0055d4] text-white text-sm font-bold px-5 py-3 rounded-xl shadow-md transition-colors whitespace-nowrap">
+                                    <i class="fa-solid fa-comments text-base shrink-0"></i>
+                                    <span>Kết nối Zalo: 0858 366 658</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cột Form Đặt Lịch bên phải (DUY NHẤT 1 biểu mẫu trong card trắng tách biệt) -->
+                    <div class="lg:col-span-7 bg-slate-50/60 p-5 sm:p-8 lg:p-10 flex items-center">
+                        <div class="w-full bg-white rounded-2xl shadow-xl border border-slate-200/80 p-6 md:p-8">
+                            <form id="booking-form" class="grid grid-cols-1 md:grid-cols-2 gap-5" novalidate>
+                                <!-- Hàng 1, Cột 1: Họ và tên (Không bắt buộc) -->
+                                <div>
+                                    <label for="patient-name" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                                        Họ và tên bệnh nhân <span class="text-xs font-normal text-slate-400">(không bắt buộc)</span>
+                                    </label>
+                                    <div class="relative">
+                                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                                            <i class="fa-solid fa-user"></i>
+                                        </span>
+                                        <input type="text" id="patient-name" name="patientName" placeholder="Ví dụ: Nguyễn Văn An"
+                                            class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 text-slate-900 placeholder:text-slate-500 border border-slate-300 focus:bg-white focus:border-medical-600 focus:ring-2 focus:ring-medical-500/20 outline-none text-[15px] transition-all">
+                                    </div>
+                                </div>
+
+                                <!-- Hàng 1, Cột 2: Số điện thoại liên hệ (BẮT BUỘC DUY NHẤT) -->
+                                <div>
+                                    <label for="patient-phone" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                                        Số điện thoại liên hệ <span class="text-red-500">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                                            <i class="fa-solid fa-phone"></i>
+                                        </span>
+                                        <input type="tel" id="patient-phone" name="patientPhone" required placeholder="Ví dụ: 0909 123 456"
+                                            class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 text-slate-900 placeholder:text-slate-500 border border-slate-300 focus:bg-white focus:border-medical-600 focus:ring-2 focus:ring-medical-500/20 outline-none text-[15px] transition-all">
+                                    </div>
+                                </div>
+
+                                <!-- Hàng 2, Cột 1: Khu vực phục vụ (Không bắt buộc) -->
+                                <div>
+                                    <label for="patient-area" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                                        Khu vực <span class="text-xs font-normal text-slate-400">(không bắt buộc)</span>
+                                    </label>
+                                    <div class="relative">
+                                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                                            <i class="fa-solid fa-map-location-dot"></i>
+                                        </span>
+                                        <select id="patient-area" name="patientArea"
+                                            class="w-full pl-10 pr-10 py-3 rounded-xl bg-slate-50 text-slate-900 border border-slate-300 focus:bg-white focus:border-medical-600 focus:ring-2 focus:ring-medical-500/20 outline-none text-[15px] transition-all appearance-none">
+                                            <option value="TP. Hồ Chí Minh" class="text-slate-900 bg-white">TP. Hồ Chí Minh</option>
+                                            <option value="Bình Dương" class="text-slate-900 bg-white">Bình Dương</option>
+                                            <option value="Đồng Nai" class="text-slate-900 bg-white">Đồng Nai</option>
+                                        </select>
+                                        <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-500 pointer-events-none">
+                                            <i class="fa-solid fa-chevron-down text-xs"></i>
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <!-- Hàng 2, Cột 2: Địa chỉ tại nhà (Không bắt buộc) -->
+                                <div>
+                                    <label for="patient-address" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                                        Địa chỉ thăm khám tại nhà <span class="text-xs font-normal text-slate-400">(không bắt buộc)</span>
+                                    </label>
+                                    <div class="relative">
+                                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                                            <i class="fa-solid fa-location-dot"></i>
+                                        </span>
+                                        <input type="text" id="patient-address" name="patientAddress" placeholder="Số nhà, Tên đường, Phường/Xã, Quận/Huyện..."
+                                            class="w-full pl-10 pr-4 py-3 rounded-xl bg-slate-50 text-slate-900 placeholder:text-slate-500 border border-slate-300 focus:bg-white focus:border-medical-600 focus:ring-2 focus:ring-medical-500/20 outline-none text-[15px] transition-all">
+                                    </div>
+                                </div>
+
+                                <!-- Hàng 3 (2 cột): Chọn dịch vụ cần khám (Không bắt buộc) -->
+                                <div class="md:col-span-2">
+                                    <label for="service-select" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                                        Dịch vụ y tế / Gói truyền cần đăng ký <span class="text-xs font-normal text-slate-400">(không bắt buộc)</span>
+                                    </label>
+                                    <div class="relative">
+                                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 pointer-events-none">
+                                            <i class="fa-solid fa-stethoscope"></i>
+                                        </span>
+                                        <select id="service-select" name="service"
+                                            class="w-full pl-10 pr-10 py-3 rounded-xl bg-slate-50 text-slate-900 border border-slate-300 focus:bg-white focus:border-medical-600 focus:ring-2 focus:ring-medical-500/20 outline-none text-[15px] transition-all appearance-none">
+                                            <option value="Truyền dịch hồi phục sức khỏe tại nhà" class="text-slate-900 bg-white">⭐ Truyền dịch hồi phục sức khỏe (bù nước, điện giải, vitamin, hạ sốt...)</option>
+                                            <option value="Truyền trắng / Truyền vitamin làm đẹp tại nhà" class="text-slate-900 bg-white">⭐ Truyền trắng / Truyền vitamin làm đẹp, dưỡng sáng da</option>
+                                            <option value="Truyền theo chỉ định y khoa (kháng sinh, dinh dưỡng, tăng đề kháng)" class="text-slate-900 bg-white">⭐ Các gói truyền theo chỉ định y khoa (kháng sinh, dinh dưỡng...)</option>
+                                            <option value="Khám nội tổng quát & Cấp cứu ban đầu" class="text-slate-900 bg-white">Khám nội tổng quát & Cấp cứu ban đầu (500.000đ)</option>
+                                            <option value="Tiêm thuốc, thay băng, cắt chỉ & Chăm sóc điều dưỡng" class="text-slate-900 bg-white">Tiêm thuốc, thay băng, cắt chỉ & Chăm sóc điều dưỡng (Từ 250.000đ)</option>
+                                            <option value="Xét nghiệm máu, nước tiểu & Lấy mẫu tại nhà" class="text-slate-900 bg-white">Xét nghiệm máu, nước tiểu & Lấy mẫu tại nhà (Từ 180.000đ)</option>
+                                            <option value="Chăm sóc sau phẫu thuật & Người cao tuổi" class="text-slate-900 bg-white">Chăm sóc bệnh nhân sau phẫu thuật & Người cao tuổi (400.000đ)</option>
+                                            <option value="Bác sĩ khám tại nhà" class="text-slate-900 bg-white">Bác sĩ khám tại nhà (500.000đ)</option>
+                                            <option value="Đo điện tâm đồ (ECG) & Siêu âm tại nhà" class="text-slate-900 bg-white">Đo điện tâm đồ (ECG) & Siêu âm tại nhà / Gói chuyên sâu (1.350.000đ)</option>
+                                        </select>
+                                        <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-500 pointer-events-none">
+                                            <i class="fa-solid fa-chevron-down text-xs"></i>
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <!-- Hàng 4, Cột 1: Ngày khám mong muốn (Không bắt buộc) -->
+                                <div>
+                                    <label for="booking-date" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                                        Ngày khám mong muốn <span class="text-xs font-normal text-slate-400">(không bắt buộc)</span>
+                                    </label>
+                                    <input type="date" id="booking-date" name="bookingDate"
+                                        class="w-full px-4 py-3 rounded-xl bg-slate-50 text-slate-900 border border-slate-300 focus:bg-white focus:border-medical-600 focus:ring-2 focus:ring-medical-500/20 outline-none text-[15px] transition-all">
+                                </div>
+
+                                <!-- Hàng 4, Cột 2: Khung giờ mong muốn (Không bắt buộc) -->
+                                <div>
+                                    <label for="booking-time" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                                        Khung giờ mong muốn <span class="text-xs font-normal text-slate-400">(không bắt buộc)</span>
+                                    </label>
+                                    <div class="relative">
+                                        <select id="booking-time" name="bookingTime"
+                                            class="w-full pl-4 pr-10 py-3 rounded-xl bg-slate-50 text-slate-900 border border-slate-300 focus:bg-white focus:border-medical-600 focus:ring-2 focus:ring-medical-500/20 outline-none text-[15px] transition-all appearance-none">
+                                            <option value="Khẩn cấp (Bác sĩ đến ngay sau 30-45 phút)" class="text-slate-900 bg-white">⚡ Khẩn cấp (Đến ngay sau 30-45 phút)</option>
+                                            <option value="Buổi sáng (07:30 - 11:30)" class="text-slate-900 bg-white">Buổi sáng (07:30 - 11:30)</option>
+                                            <option value="Buổi chiều (13:30 - 17:30)" class="text-slate-900 bg-white">Buổi chiều (13:30 - 17:30)</option>
+                                            <option value="Buổi tối (18:00 - 21:30)" class="text-slate-900 bg-white">Buổi tối (18:00 - 21:30)</option>
+                                            <option value="Ca đêm 24/7 (Sau 21:30)" class="text-slate-900 bg-white">Ca đêm 24/7 (Sau 21:30)</option>
+                                        </select>
+                                        <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-500 pointer-events-none">
+                                            <i class="fa-solid fa-chevron-down text-xs"></i>
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <!-- Hàng 5 (2 cột): Mô tả triệu chứng (Không bắt buộc) -->
+                                <div class="md:col-span-2">
+                                    <label for="symptoms" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                                        Mô tả triệu chứng / Tiền sử bệnh lý <span class="text-xs font-normal text-slate-400">(không bắt buộc)</span>
+                                    </label>
+                                    <textarea id="symptoms" name="symptoms" rows="3" placeholder="Ví dụ: Bệnh nhân sốt 38.5 độ từ tối qua, ho khan, mệt mỏi, có tiền sử tăng huyết áp..."
+                                        class="w-full px-4 py-3 rounded-xl bg-slate-50 text-slate-900 placeholder:text-slate-500 border border-slate-300 focus:bg-white focus:border-medical-600 focus:ring-2 focus:ring-medical-500/20 outline-none text-[15px] transition-all"></textarea>
+                                </div>
+
+                                <!-- Thông báo lỗi validation (nếu có) -->
+                                <div id="form-error-msg" class="hidden md:col-span-2 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-600 text-sm flex items-center gap-2">
+                                    <i class="fa-solid fa-circle-exclamation"></i>
+                                    <span id="form-error-text">Vui lòng nhập Số điện thoại liên hệ hợp lệ.</span>
+                                </div>
+
+                                <!-- Hàng 6 (2 cột): Nút Xác nhận Đặt lịch -->
+                                <div class="md:col-span-2 pt-1">
+                                    <button type="submit" class="w-full h-[52px] px-6 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-semibold text-base shadow-lg shadow-orange-500/25 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2.5">
+                                        <i class="fa-solid fa-circle-check text-lg"></i>
+                                        <span>Xác nhận đặt lịch khám tại nhà</span>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. FOOTER ==================== -->
+    <footer class="bg-slate-900 text-slate-300 pt-16 pb-10 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+                
+                <!-- Cột 1: Thương hiệu & Cam kết -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-xl bg-medical-600 flex items-center justify-center text-white">
+                            <i class="fa-solid fa-house-medical text-lg"></i>
+                        </div>
+                        <span class="font-heading font-extrabold text-xl text-white">
+                            MedHome<span class="text-medical-500">Care</span>
+                        </span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Hệ thống Phòng khám Bác sĩ Gia đình & Dịch vụ Y tế tại nhà chuẩn mực. Mang sự an tâm, tận tâm và chuyên môn y khoa hàng đầu đến từng gia đình Việt.
+                    </p>
+                    <div class="p-3.5 rounded-2xl bg-slate-800/80 border border-slate-700/80 flex items-start space-x-3">
+                        <i class="fa-solid fa-lock text-medical-500 mt-1"></i>
+                        <p class="text-xs text-slate-300">
+                            <strong>Cam kết bảo mật thông tin y tế:</strong> Mọi dữ liệu sức khỏe, bệnh án và thông tin cá nhân của khách hàng được mã hóa và bảo mật tuyệt đối theo Luật Khám bệnh, chữa bệnh.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Cột 2: Liên kết nhanh -->
+                <div class="lg:col-span-2 space-y-3">
+                    <h4 class="font-heading font-bold text-white text-base">Liên kết nhanh</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#dich-vu" class="hover:text-medical-400 transition-colors">Dịch vụ y tế tại nhà</a></li>
+                        <li><a href="#quy-trinh" class="hover:text-medical-400 transition-colors">Quy trình 4 bước</a></li>
+                        <li><a href="#bang-gia" class="hover:text-medical-400 transition-colors">Bảng giá & Gói truyền</a></li>
+                        <li><a href="#dat-lich" class="hover:text-medical-400 transition-colors">Đặt lịch trực tuyến</a></li>
+                    </ul>
+                </div>
+
+                <!-- Cột 3: Dịch vụ nổi bật -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="font-heading font-bold text-white text-base">Dịch vụ chuyên khoa</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#dat-lich" class="hover:text-medical-400 transition-colors">Truyền dịch hồi phục sức khỏe</a></li>
+                        <li><a href="#dat-lich" class="hover:text-medical-400 transition-colors">Truyền trắng / Vitamin làm đẹp</a></li>
+                        <li><a href="#dat-lich" class="hover:text-medical-400 transition-colors">Các gói truyền theo chỉ định</a></li>
+                        <li><a href="#dat-lich" class="hover:text-medical-400 transition-colors">Tiêm thuốc, thay băng, cắt chỉ</a></li>
+                        <li><a href="#dat-lich" class="hover:text-medical-400 transition-colors">Khám tổng quát & Lấy mẫu xét nghiệm</a></li>
+                    </ul>
+                </div>
+
+                <!-- Cột 4: Thông tin liên hệ -->
+                <div class="lg:col-span-3 space-y-3">
+                    <h4 class="font-heading font-bold text-white text-base">Liên hệ & Khu vực phục vụ</h4>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-clock text-medical-500 mt-1"></i>
+                            <span><strong class="text-white">Hoạt động 24/7</strong> (Kể cả Thứ 7, Chủ Nhật & Ngày Lễ)</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-phone-volume text-red-400 mt-1"></i>
+                            <span>Hotline / Cấp cứu: <a href="tel:0858366658" class="text-white font-bold hover:text-medical-400">0858 366 658</a></span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-comments text-trust-400 mt-1"></i>
+                            <span>Zalo tư vấn: <a href="https://zalo.me/0858366658" target="_blank" rel="noopener noreferrer" class="text-white font-bold hover:text-trust-400">0858 366 658</a></span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-location-dot text-medical-500 mt-1"></i>
+                            <span>Khu vực phục vụ: <strong class="text-white">TP. Hồ Chí Minh, Bình Dương, Đồng Nai</strong></span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-4">
+                <p>© 2026 MedHome Care. Giấy phép hoạt động khám chữa bệnh số 08921/HCM-GPHĐ.</p>
+                <div class="flex space-x-5">
+                    <a href="#" class="hover:text-slate-300">Chính sách bảo mật</a>
+                    <a href="#" class="hover:text-slate-300">Điều khoản sử dụng</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== NÚT LIÊN HỆ NHANH NỔI GÓC MÀN HÌNH ==================== -->
+    <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end space-y-3">
+        <!-- Nút Zalo Tư vấn -->
+        <a href="https://zalo.me/0858366658" target="_blank" rel="noopener noreferrer" title="Chat Zalo 0858 366 658"
+            class="flex items-center gap-2 bg-trust-600 hover:bg-trust-700 text-white shadow-lg pl-3.5 pr-4 py-3 rounded-full transition-transform hover:scale-105">
+            <span class="font-heading font-extrabold text-xs tracking-tight bg-white text-trust-700 px-2 py-0.5 rounded-full">Zalo</span>
+            <span class="text-xs font-bold hidden sm:inline">0858 366 658</span>
+        </a>
+        <!-- Nút Gọi Hotline -->
+        <a href="tel:0858366658" title="Gọi Hotline 0858 366 658"
+            class="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white shadow-lg pl-3.5 pr-4 py-3 rounded-full emergency-pulse transition-transform hover:scale-105">
+            <i class="fa-solid fa-phone-volume text-base"></i>
+            <span class="text-xs font-bold hidden sm:inline">0858 366 658</span>
+        </a>
+    </div>
+
+    <!-- ==================== MODAL 1: XÁC NHẬN ĐẶT LỊCH THÀNH CÔNG ==================== -->
+    <div id="booking-success-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-7 sm:p-8 shadow-2xl border border-slate-100 transform transition-all">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4 text-3xl">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            
+            <h3 class="font-heading font-extrabold text-2xl text-center text-slate-900 mb-1">
+                Đặt Lịch Khám Thành Công!
+            </h3>
+            <p class="text-center text-sm text-slate-500 mb-5">
+                Nhân viên y tế / điều dưỡng tư vấn sẽ gọi điện xác nhận với bạn trong vòng <strong>3 phút</strong>.
+            </p>
+
+            <!-- Mã đặt lịch -->
+            <div class="bg-medical-50 border border-medical-200 rounded-2xl p-3.5 mb-5 flex items-center justify-between">
+                <div>
+                    <span class="text-[11px] uppercase font-bold text-medical-700 block">Mã hồ sơ đặt lịch</span>
+                    <span id="modal-booking-code" class="font-heading font-extrabold text-lg text-medical-900 tracking-wider">MHC-84920</span>
+                </div>
+                <button onclick="copyBookingCode()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-medical-100 text-medical-700 border border-medical-200 text-xs font-bold transition-colors">
+                    <i class="fa-regular fa-copy mr-1"></i><span id="copy-btn-text">Sao chép</span>
+                </button>
+            </div>
+
+            <!-- Tóm tắt thông tin -->
+            <div class="bg-slate-50 rounded-2xl p-4 space-y-2.5 text-sm border border-slate-200/70 mb-6">
+                <div class="flex justify-between gap-2">
+                    <span class="text-slate-500 shrink-0">Bệnh nhân:</span>
+                    <span id="summary-name" class="font-semibold text-slate-900 text-right"></span>
+                </div>
+                <div class="flex justify-between gap-2">
+                    <span class="text-slate-500 shrink-0">Điện thoại:</span>
+                    <span id="summary-phone" class="font-semibold text-slate-900 text-right"></span>
+                </div>
+                <div class="flex justify-between gap-2">
+                    <span class="text-slate-500 shrink-0">Dịch vụ:</span>
+                    <span id="summary-service" class="font-semibold text-medical-700 text-right"></span>
+                </div>
+                <div class="flex justify-between gap-2">
+                    <span class="text-slate-500 shrink-0">Thời gian:</span>
+                    <span id="summary-time" class="font-semibold text-slate-900 text-right"></span>
+                </div>
+                <div class="flex justify-between gap-2">
+                    <span class="text-slate-500 shrink-0">Địa chỉ:</span>
+                    <span id="summary-address" class="font-semibold text-slate-900 text-right"></span>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-2.5">
+                <a href="tel:0858366658" class="w-full py-3 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm text-center transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-phone-volume"></i>
+                    <span>Gọi ngay 0858 366 658</span>
+                </a>
+                <a href="https://zalo.me/0858366658" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-2xl bg-[#0068FF] hover:bg-[#0055d4] text-white font-bold text-sm text-center transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-comments"></i>
+                    <span>Xác nhận nhanh qua Zalo 0858 366 658</span>
+                </a>
+                <button type="button" onclick="closeSuccessModal()" class="w-full py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-all">
+                    Hoàn tất & Đóng thông báo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 2: YÊU CẦU TƯ VẤN MIỄN PHÍ ==================== -->
+    <div id="consult-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl border border-slate-100 relative">
+            <button type="button" onclick="closeConsultModal()" aria-label="Đóng" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="w-12 h-12 rounded-2xl bg-trust-50 text-trust-600 flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-headset"></i>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-slate-900 mb-1">
+                Yêu Cầu Nhân Viên Y Tế Gọi Lại
+            </h3>
+            <p class="text-sm text-slate-500 mb-5">
+                Để lại số điện thoại, điều dưỡng của <strong>MedHome Care</strong> sẽ gọi tư vấn miễn phí ngay sau 3 phút.
+            </p>
+
+            <form id="quick-consult-form" class="space-y-4">
+                <div>
+                    <label for="consult-phone" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                        Số điện thoại của bạn <span class="text-red-500">*</span>
+                    </label>
+                    <input type="tel" id="consult-phone" required placeholder="Ví dụ: 0909 123 456"
+                        class="w-full px-4 py-3 rounded-xl bg-slate-50 text-slate-900 placeholder:text-slate-400 border border-slate-300 focus:bg-white focus:border-medical-600 focus:ring-2 focus:ring-medical-500/20 outline-none text-sm transition-all">
+                </div>
+                <div id="consult-feedback" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold flex items-center gap-2">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Đã tiếp nhận! Nhân viên y tế sẽ gọi lại cho bạn ngay.</span>
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-medical-600 hover:bg-medical-700 text-white font-bold text-sm shadow-md transition-all">
+                    Gửi yêu cầu gọi lại
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT XỬ LÝ TƯƠNG TÁC & TELEGRAM ==================== -->
+    <script>
+        // ===== CẤU HÌNH TELEGRAM BOT =====
+        // Dán Bot Token bạn lấy từ @BotFather vào giữa hai dấu ngoặc kép bên dưới
+        const TELEGRAM_BOT_TOKEN = "9243296016:AAHDBAM5iPk25f9lQepPLMAGxq_H_VliORk";
+        const TELEGRAM_CHAT_ID = "9122062694";
+
+        // Hàm gửi thông tin đặt lịch về Telegram Bot API
+        async function sendBookingToTelegram(bookingData) {
+            if (!TELEGRAM_BOT_TOKEN || TELEGRAM_BOT_TOKEN === "DÁN_BOT_TOKEN_CỦA_BẠN_VÀO_ĐÂY") {
+                console.warn("Chưa cấu hình TELEGRAM_BOT_TOKEN nên chưa gửi tin nhắn Telegram.");
+                return false;
+            }
+
+            const message = [
+                "🚨 *CÓ ĐƠN ĐẶT LỊCH MỚI - MEDHOME CARE*",
+                "━━━━━━━━━━━━━━━━━━",
+                `📋 *Mã hồ sơ:* ${bookingData.code}`,
+                `📞 *Số điện thoại:* ${bookingData.phone}`,
+                `👤 *Họ tên:* ${bookingData.name || "Chưa cung cấp"}`,
+                `📍 *Khu vực:* ${bookingData.area || "Chưa cung cấp"}`,
+                `🏠 *Địa chỉ:* ${bookingData.address || "Chưa cung cấp"}`,
+                `💉 *Dịch vụ / Gói truyền:* ${bookingData.service || "Chưa cung cấp"}`,
+                `📅 *Ngày khám:* ${bookingData.date || "Chưa cung cấp"}`,
+                `⏰ *Khung giờ:* ${bookingData.time || "Chưa cung cấp"}`,
+                `📝 *Triệu chứng / Ghi chú:* ${bookingData.note || "Không có"}`,
+                `🕒 *Thời gian gửi:* ${new Date().toLocaleString("vi-VN")}`
+            ].join("\n");
+
+            const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+
+            try {
+                const response = await fetch(url, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CHAT_ID,
+                        text: message,
+                        parse_mode: "Markdown"
+                    })
+                });
+                return response.ok;
+            } catch (error) {
+                console.error("Lỗi gửi Telegram:", error);
+                return false;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Thiết lập ngày mặc định cho ô chọn ngày khám là hôm nay
+            const dateInput = document.getElementById('booking-date');
+            if (dateInput) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.value = today;
+                dateInput.min = today;
+            }
+
+            // 2. Xử lý đóng/mở Menu Mobile
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (mobileMenu) mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // 3. Xử lý Form Đặt Lịch Khám Trực Tuyến
+            const bookingForm = document.getElementById('booking-form');
+            const errorBox = document.getElementById('form-error-msg');
+            const errorText = document.getElementById('form-error-text');
+
+            if (bookingForm) {
+                bookingForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    errorBox.classList.add('hidden');
+
+                    const name = document.getElementById('patient-name').value.trim();
+                    const phone = document.getElementById('patient-phone').value.trim();
+                    const area = document.getElementById('patient-area').value;
+                    const address = document.getElementById('patient-address').value.trim();
+                    const service = document.getElementById('service-select').value;
+                    const dateVal = document.getElementById('booking-date').value;
+                    const timeVal = document.getElementById('booking-time').value;
+                    const symptoms = document.getElementById('symptoms').value.trim();
+
+                    // CHỈ bắt buộc nhập Số điện thoại liên hệ
+                    if (!phone) {
+                        errorText.textContent = 'Vui lòng nhập Số điện thoại liên hệ để nhân viên y tế gọi lại xác nhận.';
+                        errorBox.classList.remove('hidden');
+                        document.getElementById('patient-phone').focus();
+                        return;
+                    }
+
+                    // Kiểm tra định dạng số điện thoại Việt Nam cơ bản
+                    const phoneRegex = /^(0|\+84)[0-9]{8,10}$/;
+                    const cleanPhone = phone.replace(/\s+/g, '');
+                    if (!phoneRegex.test(cleanPhone)) {
+                        errorText.textContent = 'Số điện thoại chưa đúng định dạng (ví dụ: 0909123456).';
+                        errorBox.classList.remove('hidden');
+                        document.getElementById('patient-phone').focus();
+                        return;
+                    }
+
+                    // Tạo mã đặt lịch ngẫu nhiên chuẩn y tế
+                    const randomCode = 'MHC-' + Math.floor(10000 + Math.random() * 90000);
+
+                    // Định dạng hiển thị thời gian
+                    const timeDisplay = dateVal ? `${timeVal} (${dateVal.split('-').reverse().join('/')})` : timeVal;
+
+                    // Gửi thông tin đặt lịch về Telegram Bot
+                    await sendBookingToTelegram({
+                        code: randomCode,
+                        phone: phone,
+                        name: name,
+                        area: area,
+                        address: address,
+                        service: service,
+                        date: dateVal ? dateVal.split('-').reverse().join('/') : '',
+                        time: timeVal,
+                        note: symptoms
+                    });
+
+                    // Đổ dữ liệu vào Modal xác nhận (hiển thị "Chưa cung cấp" với các trường để trống)
+                    document.getElementById('modal-booking-code').textContent = randomCode;
+                    document.getElementById('summary-name').textContent = name || 'Chưa cung cấp';
+                    document.getElementById('summary-phone').textContent = phone;
+                    document.getElementById('summary-service').textContent = service || 'Chưa cung cấp';
+                    document.getElementById('summary-time').textContent = timeDisplay;
+                    document.getElementById('summary-address').textContent = address
+                        ? (area ? `${address}, ${area}` : address)
+                        : (area || 'Chưa cung cấp');
+
+                    // Hiển thị modal xác nhận đặt lịch thành công & reset form
+                    const successModal = document.getElementById('booking-success-modal');
+                    successModal.classList.remove('hidden');
+                    successModal.classList.add('flex');
+                    bookingForm.reset();
+                    if (dateInput) {
+                        dateInput.value = new Date().toISOString().split('T')[0];
+                    }
+                });
+            }
+
+            // 4. Xử lý Form Tư Vấn Miễn Phí Nhanh
+            const consultForm = document.getElementById('quick-consult-form');
+            if (consultForm) {
+                consultForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const consultPhone = document.getElementById('consult-phone').value.trim();
+                    if (!consultPhone) return;
+
+                    const feedback = document.getElementById('consult-feedback');
+                    if (feedback) feedback.classList.remove('hidden');
+                    setTimeout(() => {
+                        consultForm.reset();
+                        if (feedback) feedback.classList.add('hidden');
+                        closeConsultModal();
+                    }, 2200);
+                });
+            }
+        });
+
+        // Hàm chọn nhanh dịch vụ từ Card/Bảng giá và cuộn mượt xuống Form đặt lịch
+        function selectServiceAndScroll(serviceName) {
+            const selectEl = document.getElementById('service-select');
+            if (selectEl) {
+                for (let i = 0; i < selectEl.options.length; i++) {
+                    if (selectEl.options[i].value === serviceName) {
+                        selectEl.selectedIndex = i;
+                        break;
+                    }
+                }
+            }
+            const bookingSection = document.getElementById('dat-lich');
+            if (bookingSection) {
+                bookingSection.scrollIntoView({ behavior: 'smooth' });
+                setTimeout(() => {
+                    document.getElementById('patient-name').focus();
+                }, 600);
+            }
+        }
+
+        // Đóng Modal xác nhận đặt lịch
+        function closeSuccessModal() {
+            const modal = document.getElementById('booking-success-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Sao chép mã đặt lịch vào clipboard (tương thích iFrame)
+        function copyBookingCode() {
+            const codeText = document.getElementById('modal-booking-code').textContent;
+            const tempInput = document.createElement('input');
+            tempInput.value = codeText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                const btnText = document.getElementById('copy-btn-text');
+                btnText.textContent = 'Đã chép!';
+                setTimeout(() => {
+                    btnText.textContent = 'Sao chép';
+                }, 2000);
+            } catch (err) {
+                console.error('Không thể sao chép mã:', err);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        // Mở & Đóng Modal Tư vấn miễn phí
+        function openConsultModal() {
+            const modal = document.getElementById('consult-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConsultModal() {
+            const modal = document.getElementById('consult-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
